@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landing · Frost DS template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .hero {
+      min-height: 92vh;
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 140px 24px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .hero-bg .hero-blob.b1 { width: 540px; height: 540px; top: -120px; left: -100px; }
+    .hero-bg .hero-blob.b2 { width: 480px; height: 480px; top: 20%; right: -80px; }
+    .hero-bg .hero-blob.b3 { width: 420px; height: 420px; bottom: -100px; left: 30%; }
+    .hero-bg .hero-blob.b4 { width: 360px; height: 360px; top: 30%; left: 30%; }
+    .hero > * { position: relative; z-index: 1; }
+    .features {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .feat {
+      padding: 28px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      transition: all .25s ease;
+    }
+    .feat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-2); }
+    .feat-ic {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: color-mix(in oklab, var(--accent, var(--primary)) 15%, var(--bg-elev));
+      color: var(--accent, var(--primary));
+      display: grid; place-items: center;
+      font-size: 22px; margin-bottom: 18px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; letter-spacing: -.01em; }
+    .feat p { margin: 0; color: var(--ink-3); font-size: 14px; line-height: 1.5; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+      text-align: center;
+    }
+    .stats .num { font-size: clamp(36px, 5vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+    .stats .lbl { color: var(--ink-3); font-size: 13px; margin-top: 8px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .cta-band {
+      max-width: 1080px;
+      margin: 60px auto;
+      padding: 60px 40px;
+      background: var(--grad-brand);
+      background-size: 200% 200%;
+      animation: hue 9s ease infinite;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      color: white;
+    }
+    .cta-band h2 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 12px; letter-spacing: -.03em; line-height: 1; font-weight: 600; }
+    .cta-band p { color: rgba(255,255,255,.85); margin: 0 0 28px; font-size: 17px; }
+    .footer {
+      padding: 60px 24px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .hero-title-word { display: inline-block; opacity: 0; transform: translateY(40px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <!-- Floating nav -->
+  <nav class="nav">
+    <div class="nav-brand"><div class="nav-brand-dot"></div><span>Acme</span></div>
+    <div class="nav-links">
+      <button class="nav-link active">Product</button>
+      <button class="nav-link">Pricing</button>
+      <button class="nav-link">Docs</button>
+      <button class="nav-link">Blog</button>
+    </div>
+    <button class="nav-cta">Get started →</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-blob b1"></div>
+      <div class="hero-blob b2"></div>
+      <div class="hero-blob b3"></div>
+      <div class="hero-blob b4"></div>
+    </div>
+
+    <span class="text-eyebrow" style="background:var(--bg-elev);border:1px solid var(--line);padding:8px 14px;border-radius:var(--pill);box-shadow:var(--shadow-sm);margin-bottom:28px;display:inline-flex;align-items:center;gap:10px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 0 color-mix(in oklab, var(--success) 60%, transparent);animation:pulse 2s ease-out infinite"></span>
+      now in public beta
+    </span>
+
+    <h1 class="h-display" style="margin:0 0 28px;max-width:14ch">
+      <span class="hero-title-word">Build</span>
+      <span class="hero-title-word text-grad" style="animation-delay:.1s">faster.</span>
+      <span class="hero-title-word" style="animation-delay:.2s">Ship</span>
+      <span class="hero-title-word" style="animation-delay:.3s">calmer.</span>
+    </h1>
+
+    <p class="text-lead" style="max-width:52ch;margin:0 auto 36px;font-size:clamp(16px,1.6vw,20px)">
+      A modern product platform with the calm of Linear, the playfulness of Browser Company, and the polish of Geist. Everything works out of the box.
+    </p>
+
+    <div class="flex gap-2" style="justify-content:center;flex-wrap:wrap">
+      <button class="btn primary">Start building →</button>
+      <button class="btn">Read the docs</button>
+    </div>
+
+  </section>
+</body>
+</html>

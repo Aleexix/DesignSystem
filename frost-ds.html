@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frost DS · Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .ds-brand { display: flex; align-items: center; gap: 10px; padding: 6px 4px 18px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .ds-brand-name { font-weight: 600; letter-spacing: -.01em; }
+    .ds-brand-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: .08em; }
+    .ds-main { padding: 40px 48px 120px; max-width: 1100px; }
+    .ds-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+    .ds-hero { padding: 30px 0 70px; border-bottom: 1px solid var(--line); margin-bottom: 70px; }
+    .ds-h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -.04em; line-height: 1; font-weight: 600; margin: 0 0 18px; max-width: 14ch; }
+    .ds-lead { font-size: 18px; line-height: 1.55; color: var(--ink-3); max-width: 60ch; margin: 0; }
+    .ds-meta { display: flex; gap: 24px; margin-top: 32px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
+    .ds-meta span strong { color: var(--ink); font-weight: 500; }
+    .ds-sec { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .ds-sec:last-child { border-bottom: 0; }
+    .ds-sec h2 { font-size: 36px; letter-spacing: -.03em; margin: 0 0 8px; line-height: 1; font-weight: 600; }
+    .ds-sec p.lead { color: var(--ink-3); font-size: 16px; line-height: 1.5; margin: 0 0 36px; max-width: 60ch; }
+    .ds-sec h3 { font-size: 16px; margin: 32px 0 14px; font-weight: 500; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .sw { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .sw .box { height: 96px; }
+    .sw .info { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+    .sw .name { font-weight: 500; font-size: 13px; }
+    .sw .var { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .sw .hex { font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
+    .type-row { display: grid; grid-template-columns: 160px 80px 1fr; align-items: baseline; gap: 24px; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+    .type-row .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: .1em; }
+    .type-row .sz { font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
+    .type-row .sample { color: var(--ink); letter-spacing: -.02em; }
+    .space-row { display: grid; grid-template-columns: 120px 80px 1fr; align-items: center; gap: 24px; padding: 8px 0; }
+    .space-row .bar-demo { height: 14px; background: var(--primary); border-radius: 3px; }
+    .space-row .lbl { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+    .space-row .sz { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .radii-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .radii-row .item { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .radii-row .demo { width: 84px; height: 84px; background: linear-gradient(135deg, color-mix(in oklab, var(--violet) 30%, var(--bg-elev)), color-mix(in oklab, var(--info) 30%, var(--bg-elev))); border: 1px solid var(--line); }
+    .radii-row .label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); text-align: center; }
+    .radii-row .label strong { display: block; color: var(--ink); font-weight: 500; }
+    .shadow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding: 14px 0; }
+    .shadow-row .item { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .shadow-row .demo { width: 100%; height: 80px; background: var(--bg-elev); border-radius: var(--radius); border: 1px solid var(--line); }
+    .shadow-row .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .shadow-row .lbl strong { display: block; color: var(--ink); font-weight: 500; font-size: 13px; margin-bottom: 2px; }
+    .comp-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 22px; }
+    .comp-head { padding: 16px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .comp-head .title { font-weight: 500; font-size: 15px; }
+    .comp-head .desc { color: var(--ink-3); font-size: 13px; }
+    .comp-toggle { padding: 5px 11px; border-radius: var(--pill); background: var(--bg-soft); color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; border: 0; cursor: pointer; letter-spacing: .05em; transition: all .15s; }
+    .comp-toggle:hover { color: var(--ink); }
+    .comp-toggle.on { background: var(--ink); color: var(--bg); }
+    .comp-preview { padding: 32px; background: repeating-linear-gradient(45deg, var(--bg-soft) 0 1px, transparent 1px 12px); min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .comp-preview.dense { padding: 18px; min-height: 60px; }
+    .comp-preview.left { justify-content: flex-start; }
+    .comp-code { display: none; background: #0d0f18; color: #c5cae0; font-family: var(--font-mono); font-size: 12.5px; padding: 18px 22px; overflow-x: auto; line-height: 1.6; border-top: 1px solid var(--line); white-space: pre; }
+    .comp-code.show { display: block; }
+    .comp-code .k { color: #ff79c6; }
+    .comp-code .s { color: #a5d6ff; }
+    .comp-code .a { color: #ffcb6b; }
+    .comp-code .c { color: #6272a4; }
+    table.tk { width: 100%; border-collapse: collapse; background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 13px; }
+    .tk th, .tk td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .tk th { font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); letter-spacing: .08em; background: var(--bg-soft); font-weight: 500; }
+    .tk td.var { font-family: var(--font-mono); color: var(--primary); font-size: 12px; }
+    .tk td.val { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+    .tk td .chip-color { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--line-2); }
+    .tk tr:last-child td { border-bottom: 0; }
+    @media (max-width: 880px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .ds-main { padding: 28px 20px 80px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="ds-brand">
+      <div class="nav-brand-dot" style="width:28px;height:28px;border-radius:8px"></div>
+      <div>
+        <div class="ds-brand-name">Frost DS</div>
+        <div class="ds-brand-sub">v1.0</div>
+      </div>
+    </div>
+    <div class="sidebar-group">Foundations</div>
+    <a href="#colors" class="active">Colors</a>
+    <a href="#type">Typography</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#radii">Radii</a>
+    <a href="#shadows">Shadows</a>
+    <a href="#motion">Motion</a>
+    <div class="sidebar-group">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#nav-comp">Nav</a>
+    <a href="#cards">Cards</a>
+    <a href="#status-c">Status & Badges</a>
+    <a href="#chips-c">Chips</a>
+    <a href="#table">Table</a>
+    <a href="#progress">Bar & Rate</a>
+    <a href="#gauge">Gauge</a>
+    <a href="#avatar">Avatar</a>
+    <a href="#tabs-c">Tabs</a>
+    <a href="#dropdown-c">Dropdown</a>
+    <a href="#tooltip-c">Tooltip</a>
+    <a href="#toast-c">Toast & Switch</a>
+    <a href="#modal-c">Modal</a>
+    <div class="sidebar-group">Reference</div>
+    <a href="#tokens">Tokens</a>
+    <a href="templates/landing.html" style="color:var(--primary)">↗ Landing template</a>
+  </aside>
+
+  <main class="ds-main">
+    <div class="ds-top">
+      <div></div>
+      <div class="tabs">
+        <button class="tab active" data-theme-btn="light">☀ Light</button>
+        <button class="tab" data-theme-btn="dark">☾ Dark</button>
+      </div>
+    </div>
+
+    <section class="ds-hero" id="intro">
+      <span class="section-eyebrow"><span class="dot" style="background:var(--success)"></span>design system · v1.0</span>
+      <h1 class="ds-h1" style="margin-top:18px">A <span class="text-grad">cold, calm</span> system for modern products.</h1>
+      <p class="ds-lead">
+        Tokens, components and patterns for building product surfaces that feel playful but structured. Cold palette, Geist typography, generous spacing, smooth micro-motion.
+      </p>
+      <div class="ds-meta">
+        <span><strong>7</strong> · accent colors</span>
+        <span><strong>17</strong> · components</span>
+        <span><strong>Geist</strong> · sans + mono</span>
+        <span><strong>oklch</strong> · color space</span>
+        <span><strong>dark</strong> · mode ready</span>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="colors">
+      <h2>Colors</h2>
+      <p class="lead">Five named accents (cold palette) plus warning/danger semantic states. Neutrals invert for dark mode automatically via <code style="font-family:var(--font-mono);color:var(--primary)">[data-theme="dark"]</code>.</p>
+      <h3>Brand accents</h3>
+      <div class="swatch-grid">
+        <div class="sw"><div class="box" style="background:#5b6cff"></div><div class="info"><div class="name">Primary</div><div class="var">--primary</div><div class="hex">#5B6CFF · blue</div></div></div>
+        <div class="sw"><div class="box" style="background:#7c5cff"></div><div class="info"><div class="name">Violet</div><div class="var">--violet</div><div class="hex">#7C5CFF</div></div></div>
+        <div class="sw"><div class="box" style="background:#2ec27e"></div><div class="info"><div class="name">Success</div><div class="var">--success</div><div class="hex">#2EC27E · green</div></div></div>
+        <div class="sw"><div class="box" style="background:#00b4d8"></div><div class="info"><div class="name">Info</div><div class="var">--info</div><div class="hex">#00B4D8 · cyan</div></div></div>
+        <div class="sw"><div class="box" style="background:#5b8cff"></div><div class="info"><div class="name">Azure</div><div class="var">--azure</div><div class="hex">#5B8CFF</div></div></div>
+      </div>
+      <h3>Semantic states</h3>
+      <div class="swatch-grid">
+        <div class="sw"><div class="box" style="background:#f5a524"></div><div class="info"><div class="name">Warning</div><div class="var">--warning</div><div class="hex">#F5A524</div></div></div>
+        <div class="sw"><div class="box" style="background:#e8425c"></div><div class="info"><div class="name">Danger</div><div class="var">--danger</div><div class="hex">#E8425C</div></div></div>
+      </div>
+      <h3>Surfaces</h3>
+      <div class="swatch-grid">
+        <div class="sw"><div class="box" style="background:var(--bg)"></div><div class="info"><div class="name">bg</div><div class="var">--bg</div><div class="hex">app background</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--bg-elev);border-bottom:1px solid var(--line)"></div><div class="info"><div class="name">bg-elev</div><div class="var">--bg-elev</div><div class="hex">cards, modals</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--bg-soft)"></div><div class="info"><div class="name">bg-soft</div><div class="var">--bg-soft</div><div class="hex">subtle bg</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--line)"></div><div class="info"><div class="name">line</div><div class="var">--line</div><div class="hex">borders</div></div></div>
+      </div>
+      <h3>Text</h3>
+      <div class="swatch-grid">
+        <div class="sw"><div class="box" style="background:var(--ink)"></div><div class="info"><div class="name">ink</div><div class="var">--ink</div><div class="hex">primary text</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--ink-2)"></div><div class="info"><div class="name">ink-2</div><div class="var">--ink-2</div><div class="hex">secondary</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--ink-3)"></div><div class="info"><div class="name">ink-3</div><div class="var">--ink-3</div><div class="hex">muted</div></div></div>
+        <div class="sw"><div class="box" style="background:var(--ink-4)"></div><div class="info"><div class="name">ink-4</div><div class="var">--ink-4</div><div class="hex">placeholder</div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="type">
+      <h2>Typography</h2>
+      <p class="lead"><strong>Geist</strong> for everything readable, <strong>Geist Mono</strong> for technical accents: eyebrows, dates, tags, numbers. Weights 400 / 500 / 600.</p>
+      <div class="type-row"><span class="lbl">DISPLAY</span><span class="sz">132 / 0.92 / -.045em</span><span class="sample h-display" style="font-size:64px">Headline.</span></div>
+      <div class="type-row"><span class="lbl">H1</span><span class="sz">64 / 1.0 / -.035em</span><span class="sample h-1" style="font-size:48px">Section title.</span></div>
+      <div class="type-row"><span class="lbl">H2</span><span class="sz">36 / 1.0 / -.03em</span><span class="sample h-2" style="font-size:32px">Subsection</span></div>
+      <div class="type-row"><span class="lbl">H3</span><span class="sz">22 / 1.2 / -.02em</span><span class="sample h-3">Card title</span></div>
+      <div class="type-row"><span class="lbl">LEAD</span><span class="sz">17 / 1.5</span><span class="sample text-lead">A short lead paragraph that introduces a section.</span></div>
+      <div class="type-row"><span class="lbl">BODY</span><span class="sz">14 / 1.5</span><span class="sample">Body copy. Default size for paragraphs and table cells.</span></div>
+      <div class="type-row"><span class="lbl">SMALL</span><span class="sz">12</span><span class="sample text-small">Helper text and captions.</span></div>
+      <div class="type-row"><span class="lbl">EYEBROW</span><span class="sz">12 mono .15em</span><span class="sample text-eyebrow">01 · SECTION LABEL</span></div>
+      <div class="type-row"><span class="lbl">MONO TAG</span><span class="sz">11 mono .08em</span><span class="sample text-mono">2026-05-28 · 14:22</span></div>
+    </section>
+
+    <section class="ds-sec" id="spacing">
+      <h2>Spacing</h2>
+      <p class="lead">4px base. Use <code style="font-family:var(--font-mono);color:var(--primary)">var(--s-N)</code> tokens.</p>
+      <div class="space-row"><span class="lbl">--s-1</span><span class="sz">4px</span><div class="bar-demo" style="width:4px"></div></div>
+      <div class="space-row"><span class="lbl">--s-2</span><span class="sz">8px</span><div class="bar-demo" style="width:8px"></div></div>
+      <div class="space-row"><span class="lbl">--s-3</span><span class="sz">14px</span><div class="bar-demo" style="width:14px"></div></div>
+      <div class="space-row"><span class="lbl">--s-4</span><span class="sz">22px</span><div class="bar-demo" style="width:22px"></div></div>
+      <div class="space-row"><span class="lbl">--s-5</span><span class="sz">32px</span><div class="bar-demo" style="width:32px"></div></div>
+      <div class="space-row"><span class="lbl">--s-6</span><span class="sz">48px</span><div class="bar-demo" style="width:48px"></div></div>
+      <div class="space-row"><span class="lbl">--s-7</span><span class="sz">80px</span><div class="bar-demo" style="width:80px"></div></div>
+      <div class="space-row"><span class="lbl">--s-8</span><span class="sz">120px</span><div class="bar-demo" style="width:120px"></div></div>
+    </section>
+
+    <section class="ds-sec" id="radii">
+      <h2>Radii</h2>
+      <p class="lead">Four radii + pill for buttons and badges.</p>
+      <div class="radii-row">
+        <div class="item"><div class="demo" style="border-radius:8px"></div><div class="label"><strong>radius-sm</strong>8px</div></div>
+        <div class="item"><div class="demo" style="border-radius:14px"></div><div class="label"><strong>radius</strong>14px</div></div>
+        <div class="item"><div class="demo" style="border-radius:22px"></div><div class="label"><strong>radius-lg</strong>22px</div></div>
+        <div class="item"><div class="demo" style="border-radius:32px"></div><div class="label"><strong>radius-xl</strong>32px</div></div>
+        <div class="item"><div class="demo" style="border-radius:999px;width:140px;height:48px"></div><div class="label"><strong>pill</strong>999px</div></div>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="shadows">
+      <h2>Shadows</h2>
+      <p class="lead">Three elevation levels with a subtle blue tint in light mode.</p>
+      <div class="shadow-row">
+        <div class="item"><div class="demo" style="box-shadow:var(--shadow-sm)"></div><div class="lbl"><strong>shadow-sm</strong>buttons, chips</div></div>
+        <div class="item"><div class="demo" style="box-shadow:var(--shadow-md)"></div><div class="lbl"><strong>shadow-md</strong>nav, hover cards</div></div>
+        <div class="item"><div class="demo" style="box-shadow:var(--shadow-lg)"></div><div class="lbl"><strong>shadow-lg</strong>modals, floating</div></div>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="motion">
+      <h2>Motion</h2>
+      <p class="lead">Fast (.15s) for micro-interactions, base (.25s) for most transitions, slow (.9s) for reveals. Two easings: <code style="font-family:var(--font-mono);color:var(--primary)">--ease-base</code> (smooth) and <code style="font-family:var(--font-mono);color:var(--primary)">--ease-spring</code> (playful).</p>
+      <table class="tk">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="var">--dur-fast</td><td class="val">.15s</td><td>chip hover, button press</td></tr>
+          <tr><td class="var">--dur</td><td class="val">.25s</td><td>most transitions</td></tr>
+          <tr><td class="var">--dur-slow</td><td class="val">.9s</td><td>scroll reveals, gauge fill</td></tr>
+          <tr><td class="var">--ease-base</td><td class="val">cubic-bezier(.2, .8, .2, 1)</td><td>smooth in/out</td></tr>
+          <tr><td class="var">--ease-spring</td><td class="val">cubic-bezier(.2, .9, .2, 1.1)</td><td>popping in (modals, dropdowns)</td></tr>
+          <tr><td class="var">--ease-out</td><td class="val">cubic-bezier(.2, .7, .2, 1)</td><td>natural exits</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== COMPONENTS ========== -->
+    <section class="ds-sec" id="buttons">
+      <h2>Components</h2>
+      <p class="lead">Each component has a live preview and a copyable snippet behind a toggle.</p>
+
+      <h3>Buttons</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Button variants</div><div class="desc">Primary (ink), brand (primary color), default, ghost, icon.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview">
+          <button class="btn primary">Primary</button>
+          <button class="btn brand">Brand</button>
+          <button class="btn">Default</button>
+          <button class="btn ghost">Ghost</button>
+          <button class="btn small">Small</button>
+          <button class="btn-icon">★</button>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn primary"</span>&gt;Primary&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn brand"</span>&gt;Brand&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn"</span>&gt;Default&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn ghost"</span>&gt;Ghost&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn-icon"</span>&gt;★&lt;/<span class="k">button</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="nav-comp" style="border-top:0;padding-top:0">
+      <h3>Nav pill</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Floating nav</div><div class="desc">Pill with backdrop-blur. Brand + links + CTA.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="padding:50px 32px">
+          <div style="position:relative;display:flex;background:color-mix(in oklab, var(--bg-elev) 80%, transparent);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--pill);padding:7px 7px 7px 18px;align-items:center;gap:6px;box-shadow:var(--shadow-md);font-size:13px">
+            <div class="nav-brand"><div class="nav-brand-dot"></div><span>Brand</span></div>
+            <div class="nav-links">
+              <button class="nav-link active">Home</button>
+              <button class="nav-link">Docs</button>
+              <button class="nav-link">Pricing</button>
+            </div>
+            <button class="nav-cta">Get started →</button>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">nav</span> <span class="a">class</span>=<span class="s">"nav"</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"nav-brand"</span>&gt;...&lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"nav-links"</span>&gt;
+    &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"nav-link active"</span>&gt;Home&lt;/<span class="k">button</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"nav-cta"</span>&gt;Get started →&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">nav</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="cards" style="border-top:0;padding-top:0">
+      <h3>Cards</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Summary card</div><div class="desc">Icon + big number + label + delta. Accent via <code style="font-family:var(--font-mono);color:var(--primary)">--accent</code>.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%">
+          <div class="summary-card" style="--accent:var(--primary)"><div class="glow"></div><div class="head"><div class="ic">◆</div><span class="delta">+2 mo</span></div><div><div class="big">12</div><div class="lbl">Active projects</div></div></div>
+          <div class="summary-card" style="--accent:var(--success)"><div class="glow"></div><div class="head"><div class="ic">✦</div><span class="delta">+18%</span></div><div><div class="big">2,470</div><div class="lbl">Total users</div></div></div>
+          <div class="summary-card" style="--accent:var(--info)"><div class="glow"></div><div class="head"><div class="ic">♫</div><span class="delta down">-3</span></div><div><div class="big">94%</div><div class="lbl">Uptime</div></div></div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"summary-card"</span> <span class="a">style</span>=<span class="s">"--accent:var(--primary)"</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"glow"</span>&gt;&lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"head"</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"ic"</span>&gt;◆&lt;/<span class="k">div</span>&gt;
+    &lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"delta"</span>&gt;+2 mo&lt;/<span class="k">span</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">div</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"big"</span>&gt;12&lt;/<span class="k">div</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"lbl"</span>&gt;Active projects&lt;/<span class="k">div</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="status-c" style="border-top:0;padding-top:0">
+      <h3>Status & Badges</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Status pills</div><div class="desc">6 variants with dot prefix.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview dense">
+          <span class="status success">active</span>
+          <span class="status info">in progress</span>
+          <span class="status violet">draft</span>
+          <span class="status warning">paused</span>
+          <span class="status danger">error</span>
+          <span class="status neutral">archived</span>
+          <span style="width:30px"></span>
+          <span class="badge">tag</span>
+          <span class="badge brand">brand</span>
+          <span class="badge solid">solid</span>
+          <span class="badge dot">with dot</span>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"status success"</span>&gt;active&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"status info"</span>&gt;in progress&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"badge"</span>&gt;tag&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"badge brand"</span>&gt;brand&lt;/<span class="k">span</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="chips-c" style="border-top:0;padding-top:0">
+      <h3>Chips</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Chip filter</div><div class="desc">Segmented filter pills.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview dense">
+          <button class="chip active">All</button>
+          <button class="chip">Active</button>
+          <button class="chip">Archived</button>
+          <button class="chip">Draft</button>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"chip active"</span>&gt;All&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"chip"</span>&gt;Active&lt;/<span class="k">button</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="table" style="border-top:0;padding-top:0">
+      <h3>Table</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Data table</div><div class="desc">Toolbar (search + filters + add) + table with hover rows.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="padding:0">
+          <div class="table-wrap" style="--accent:var(--primary);width:100%;border-radius:0;border:0">
+            <div class="table-toolbar">
+              <div class="input-search"><span style="color:var(--ink-3)">⌕</span><input placeholder="Search..." /></div>
+              <button class="chip active">All</button>
+              <button class="chip">Active</button>
+              <button class="btn-add">+ New</button>
+            </div>
+            <table class="t">
+              <thead><tr><th>Name</th><th>Status</th><th>Owner</th><th>Updated</th></tr></thead>
+              <tbody>
+                <tr><td style="color:var(--ink);font-weight:500">Acme launch</td><td><span class="status success">active</span></td><td>A. Smith</td><td class="mono">2 hrs ago</td></tr>
+                <tr><td style="color:var(--ink);font-weight:500">Q2 dashboard</td><td><span class="status info">in progress</span></td><td>K. Lee</td><td class="mono">yesterday</td></tr>
+                <tr><td style="color:var(--ink);font-weight:500">API migration</td><td><span class="status warning">paused</span></td><td>M. Chen</td><td class="mono">3 days ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"table-wrap"</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"table-toolbar"</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"input-search"</span>&gt;&lt;<span class="k">input</span> <span class="a">placeholder</span>=<span class="s">"Search..."</span>&gt;&lt;/<span class="k">div</span>&gt;
+    &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"chip active"</span>&gt;All&lt;/<span class="k">button</span>&gt;
+    &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn-add"</span>&gt;+ New&lt;/<span class="k">button</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">table</span> <span class="a">class</span>=<span class="s">"t"</span>&gt;...&lt;/<span class="k">table</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="progress" style="border-top:0;padding-top:0">
+      <h3>Bar & Rate</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Bar & RateBar</div><div class="desc">Bar for 0-100 progress, RateBar for 1-10 scales.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview left" style="flex-direction:column;align-items:flex-start;gap:18px">
+          <div><span class="bar"><i style="width:62%"></i></span> <span class="text-mono" style="margin-left:8px">62%</span></div>
+          <div><span class="bar"><i style="width:38%;background:var(--violet)"></i></span> <span class="text-mono" style="margin-left:8px">38%</span></div>
+          <div><span class="bar"><i style="width:100%;background:var(--success)"></i></span> <span class="text-mono" style="margin-left:8px">100%</span></div>
+          <div><span class="ratebar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <span class="text-mono" style="margin-left:8px">8/10</span></div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"bar"</span>&gt;&lt;<span class="k">i</span> <span class="a">style</span>=<span class="s">"width:62%"</span>&gt;&lt;/<span class="k">i</span>&gt;&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"ratebar"</span>&gt;&lt;<span class="k">i</span> <span class="a">class</span>=<span class="s">"on"</span>&gt;&lt;/<span class="k">i</span>&gt;...&lt;/<span class="k">span</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="gauge" style="border-top:0;padding-top:0">
+      <h3>Gauge</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Progress gauge</div><div class="desc">Track with animated shimmer. Stats row + action buttons.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="padding:24px">
+          <div class="gauge" style="width:100%;max-width:540px">
+            <div class="gauge-stats">
+              <div><div class="lbl">Current</div><div class="num">$1,500</div></div>
+              <div style="text-align:center"><div class="lbl">Progress</div><div class="pct">62%</div></div>
+              <div style="text-align:right"><div class="lbl">Goal</div><div class="num">$2,400</div></div>
+            </div>
+            <div class="gauge-track"><div class="gauge-fill" style="width:62%"></div></div>
+            <div class="flex gap-2"><button class="gauge-btn">+ $50</button><button class="gauge-btn">+ $100</button><button class="gauge-btn">+ $500</button></div>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"gauge"</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"gauge-stats"</span>&gt;...&lt;/<span class="k">div</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"gauge-track"</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"gauge-fill"</span> <span class="a">style</span>=<span class="s">"width:62%"</span>&gt;&lt;/<span class="k">div</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="avatar" style="border-top:0;padding-top:0">
+      <h3>Avatar</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Avatar & stack</div><div class="desc">Three sizes. Stack for multiple users.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview">
+          <span class="avatar sm">A</span>
+          <span class="avatar">KL</span>
+          <span class="avatar lg">MC</span>
+          <span class="avatar brand">★</span>
+          <span style="width:20px"></span>
+          <div class="avatar-stack">
+            <span class="avatar">A</span>
+            <span class="avatar" style="background:color-mix(in oklab, var(--violet) 25%, var(--bg-soft));color:var(--violet)">K</span>
+            <span class="avatar" style="background:color-mix(in oklab, var(--success) 25%, var(--bg-soft));color:var(--success)">M</span>
+            <span class="avatar" style="background:var(--bg-soft);color:var(--ink-3)">+4</span>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"avatar"</span>&gt;KL&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"avatar lg brand"</span>&gt;★&lt;/<span class="k">span</span>&gt;
+&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"avatar-stack"</span>&gt;
+  &lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"avatar"</span>&gt;A&lt;/<span class="k">span</span>&gt;
+  &lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"avatar"</span>&gt;K&lt;/<span class="k">span</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="tabs-c" style="border-top:0;padding-top:0">
+      <h3>Tabs</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Segmented tabs</div><div class="desc">Pill container with sliding active state.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview">
+          <div class="tabs">
+            <button class="tab active">Overview</button>
+            <button class="tab">Activity</button>
+            <button class="tab">Settings</button>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"tabs"</span>&gt;
+  &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"tab active"</span>&gt;Overview&lt;/<span class="k">button</span>&gt;
+  &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"tab"</span>&gt;Activity&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="dropdown-c" style="border-top:0;padding-top:0">
+      <h3>Dropdown</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Dropdown menu</div><div class="desc">Trigger + menu with items and dividers. Add <code style="font-family:var(--font-mono);color:var(--primary)">data-open</code> to open.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="padding-bottom:140px">
+          <div class="dropdown" data-open>
+            <button class="dropdown-trigger">Actions ▾</button>
+            <div class="dropdown-menu">
+              <div class="dropdown-item">✎ Edit</div>
+              <div class="dropdown-item">⎘ Duplicate</div>
+              <div class="dropdown-item">↗ Share</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color:var(--danger)">⌫ Delete</div>
+            </div>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"dropdown"</span> <span class="a">data-open</span>&gt;
+  &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"dropdown-trigger"</span>&gt;Actions ▾&lt;/<span class="k">button</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"dropdown-menu"</span>&gt;
+    &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"dropdown-item"</span>&gt;✎ Edit&lt;/<span class="k">div</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="tooltip-c" style="border-top:0;padding-top:0">
+      <h3>Tooltip</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Tooltip on hover</div><div class="desc">Use <code style="font-family:var(--font-mono);color:var(--primary)">data-tip</code> attribute.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview">
+          <span class="tooltip" data-tip="Hover me!"><button class="btn">Hover me</button></span>
+          <span class="tooltip" data-tip="Settings"><button class="btn-icon">⚙</button></span>
+          <span class="tooltip" data-tip="Click to learn more"><span class="badge brand">?</span></span>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"tooltip"</span> <span class="a">data-tip</span>=<span class="s">"Hover me!"</span>&gt;
+  &lt;<span class="k">button</span> <span class="a">class</span>=<span class="s">"btn"</span>&gt;Hover me&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">span</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="toast-c" style="border-top:0;padding-top:0">
+      <h3>Toast & Switch</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Toast & Switch</div><div class="desc">Inline notification + on/off toggle.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="gap:30px">
+          <div class="toast"><span class="toast-ic">✓</span>Saved successfully</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="label" style="margin:0">Notifications</span><div class="switch on"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="label" style="margin:0">Beta features</span><div class="switch"></div></div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"toast"</span>&gt;
+  &lt;<span class="k">span</span> <span class="a">class</span>=<span class="s">"toast-ic"</span>&gt;✓&lt;/<span class="k">span</span>&gt;Saved successfully
+&lt;/<span class="k">div</span>&gt;
+&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"switch on"</span>&gt;&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="modal-c" style="border-top:0;padding-top:0">
+      <h3>Modal</h3>
+      <div class="comp-card">
+        <div class="comp-head"><div><div class="title">Modal dialog</div><div class="desc">Backdrop with blur. Labels in mono, inputs in bg-soft.</div></div><button class="comp-toggle" data-code>&lt;/&gt;</button></div>
+        <div class="comp-preview" style="background:rgba(11,12,20,.08)">
+          <div class="modal" style="position:relative;transform:none">
+            <h3>New project</h3>
+            <p class="sub">Create a new workspace to organize your work.</p>
+            <label class="label">Name</label>
+            <input class="input" placeholder="Awesome project" />
+            <label class="label" style="margin-top:12px">Type</label>
+            <select class="select"><option>Bot</option><option>Report</option></select>
+            <div class="modal-actions">
+              <button class="btn ghost small">Cancel</button>
+              <button class="btn primary small">Create</button>
+            </div>
+          </div>
+        </div>
+        <pre class="comp-code">&lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"modal-backdrop open"</span>&gt;
+  &lt;<span class="k">div</span> <span class="a">class</span>=<span class="s">"modal"</span>&gt;
+    &lt;<span class="k">h3</span>&gt;New project&lt;/<span class="k">h3</span>&gt;
+    &lt;<span class="k">p</span> <span class="a">class</span>=<span class="s">"sub"</span>&gt;...&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">label</span> <span class="a">class</span>=<span class="s">"label"</span>&gt;Name&lt;/<span class="k">label</span>&gt;
+    &lt;<span class="k">input</span> <span class="a">class</span>=<span class="s">"input"</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</pre>
+      </div>
+    </section>
+
+    <!-- ========== TOKENS ========== -->
+    <section class="ds-sec" id="tokens">
+      <h2>Tokens · CSS vars</h2>
+      <p class="lead">Quick reference. Change a token, every component updates.</p>
+      <table class="tk">
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="var">--primary</td><td class="val"><span class="chip-color" style="background:#5b6cff"></span>#5B6CFF</td><td class="val">#5B6CFF</td><td>main brand</td></tr>
+          <tr><td class="var">--violet</td><td class="val"><span class="chip-color" style="background:#7c5cff"></span>#7C5CFF</td><td class="val">#7C5CFF</td><td>secondary</td></tr>
+          <tr><td class="var">--success</td><td class="val"><span class="chip-color" style="background:#2ec27e"></span>#2EC27E</td><td class="val">#2EC27E</td><td>positive</td></tr>
+          <tr><td class="var">--info</td><td class="val"><span class="chip-color" style="background:#00b4d8"></span>#00B4D8</td><td class="val">#00B4D8</td><td>tags, info</td></tr>
+          <tr><td class="var">--azure</td><td class="val"><span class="chip-color" style="background:#5b8cff"></span>#5B8CFF</td><td class="val">#5B8CFF</td><td>tertiary</td></tr>
+          <tr><td class="var">--bg</td><td class="val">#F6F7FB</td><td class="val">#0A0B12</td><td>app bg</td></tr>
+          <tr><td class="var">--bg-elev</td><td class="val">#FFFFFF</td><td class="val">#14161F</td><td>cards</td></tr>
+          <tr><td class="var">--ink</td><td class="val">#0B0C14</td><td class="val">#F3F4FB</td><td>primary text</td></tr>
+          <tr><td class="var">--ink-3</td><td class="val">#5A5E75</td><td class="val">#9EA3BD</td><td>muted text</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div style="text-align:center;padding:60px 0 0;color:var(--ink-3);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em">
+      Frost DS · v1.0 · open source
+    </div>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("frost_theme") || "light";
+    root.dataset.theme = saved;
+    document.querySelectorAll("[data-theme-btn]").forEach(b => {
+      b.classList.toggle("active", b.dataset.themeBtn === saved);
+      b.addEventListener("click", () => {
+        const v = b.dataset.themeBtn;
+        root.dataset.theme = v;
+        localStorage.setItem("frost_theme", v);
+        document.querySelectorAll("[data-theme-btn]").forEach(x => x.classList.toggle("active", x === b));
+      });
+    });
+    document.querySelectorAll("[data-code]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".comp-card");
+        const code = card.querySelector(".comp-code");
+        const on = code.classList.toggle("show");
+        btn.classList.toggle("on", on);
+      });
+    });
+    const navLinks = document.querySelectorAll(".sidebar a[href^='#']");
+    const sections = [...navLinks].map(a => ({ a, sec: document.querySelector(a.getAttribute("href")) })).filter(x => x.sec);
+    window.addEventListener("scroll", () => {
+      let cur = sections[0];
+      for (const s of sections) if (s.sec.getBoundingClientRect().top < 140) cur = s;
+      navLinks.forEach(l => l.classList.remove("active"));
+      if (cur) cur.a.classList.add("active");
+    }, { passive: true });
+    navLinks.forEach(a => a.addEventListener("click", (e) => {
+      const t = document.querySelector(a.getAttribute("href"));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 30, behavior: "smooth" }); }
+    }));
+  </script>
+</body>
+</html>
